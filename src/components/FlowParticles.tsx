@@ -94,7 +94,13 @@ export default function FlowParticles() {
       host.append(renderer.domElement);
       renderer.setPixelRatio(uniforms.pixelRatio.value);
 
-      const draw = () => renderer.render(scene, camera);
+      let contextLost = false;
+      let sized = false;
+      const draw = () => {
+        if (contextLost || motion.matches || document.hidden || !sized) return;
+        renderer.render(scene, camera);
+        if (host.dataset.webgl !== "ready") host.dataset.webgl = "ready";
+      };
       const root = document.documentElement;
       const updateTint = () => {
         if (root.classList.contains("dark")) uniforms.tint.value.set(0.29, 0.97, 0.24);
@@ -106,7 +112,8 @@ export default function FlowParticles() {
 
       const resize = new ResizeObserver(() => {
         const { clientWidth: width, clientHeight: height } = host;
-        if (!width || !height) return;
+        sized = width > 0 && height > 0;
+        if (!sized) return;
         uniforms.aspect.value = width / height;
         renderer.setSize(width, height, false);
         draw();
@@ -125,8 +132,21 @@ export default function FlowParticles() {
       const updateMotion = () => {
         cancelAnimationFrame(frame);
         previous = 0;
-        if (!document.hidden && !motion.matches) frame = requestAnimationFrame(tick);
+        if (motion.matches) delete host.dataset.webgl;
+        if (!contextLost && !document.hidden && !motion.matches) frame = requestAnimationFrame(tick);
       };
+      const handleContextLoss = (event: Event) => {
+        event.preventDefault();
+        contextLost = true;
+        delete host.dataset.webgl;
+        updateMotion();
+      };
+      const handleContextRestore = () => {
+        contextLost = false;
+        updateMotion();
+      };
+      renderer.domElement.addEventListener("webglcontextlost", handleContextLoss);
+      renderer.domElement.addEventListener("webglcontextrestored", handleContextRestore);
       motion.addEventListener("change", updateMotion);
       document.addEventListener("visibilitychange", updateMotion);
       updateMotion();
@@ -137,12 +157,15 @@ export default function FlowParticles() {
         palette.disconnect();
         motion.removeEventListener("change", updateMotion);
         document.removeEventListener("visibilitychange", updateMotion);
+        renderer.domElement.removeEventListener("webglcontextlost", handleContextLoss);
+        renderer.domElement.removeEventListener("webglcontextrestored", handleContextRestore);
+        delete host.dataset.webgl;
         geometry.dispose();
         material.dispose();
         renderer.dispose();
         renderer.domElement.remove();
       };
-    }).catch(() => { /* The static CSS background remains visible. */ });
+    }).catch(() => { /* The CSS particle layer remains visible. */ });
 
     return () => {
       active = false;

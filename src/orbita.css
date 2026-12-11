@@ -45,10 +45,39 @@
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
   background:
     radial-gradient(ellipse at 22% 36%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 55%),
     radial-gradient(ellipse at 82% 85%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 52%);
+}
+
+.orbita-particles:not([data-webgl="ready"])::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--primary) 74%, transparent) 0.65px, transparent 1.45px) 0 0 / 19px 17px,
+    radial-gradient(circle, color-mix(in srgb, var(--primary) 44%, transparent) 0.7px, transparent 1.4px) 9px 8px / 23px 19px;
+  mask-image:
+    radial-gradient(ellipse at 25% 46%, black, transparent 45%),
+    radial-gradient(ellipse at 81% 70%, black, transparent 36%);
+  animation: orbita-particle-drift 18s ease-in-out infinite alternate;
+}
+
+.orbita-particles:not([data-webgl="ready"]) canvas {
+  visibility: hidden;
+}
+
+@keyframes orbita-particle-drift {
+  from { transform: translate3d(-2%, 1%, 0); }
+  to { transform: translate3d(3%, -2%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbita-particles:not([data-webgl="ready"])::before {
+    animation: none;
+  }
 }
 
 .orbita-particles canvas {
