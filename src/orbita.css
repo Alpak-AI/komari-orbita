@@ -100,10 +100,15 @@
 }
 
 @supports (backdrop-filter: blur(3px)) {
+  :root:not(.dark) {
+    --orbita-glass-opacity: 30%;
+    --orbita-glass-blur: 0.8px;
+  }
+
   .orbita-glass,
   .orbita-dashboard :is([data-slot="card"]:not(.node-map-view), [data-card-blur-surface="true"]) {
-    background: color-mix(in srgb, var(--background) 52%, transparent);
-    backdrop-filter: blur(3px);
+    background: color-mix(in srgb, var(--background) var(--orbita-glass-opacity, 52%), transparent);
+    backdrop-filter: blur(var(--orbita-glass-blur, 3px));
   }
 }
 
