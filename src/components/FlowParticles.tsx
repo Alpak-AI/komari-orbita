@@ -18,10 +18,10 @@ const vertexShader = `
       point.x + 0.12 * point.y + 0.024 * ripple / aspect,
       point.y + 0.10 * swell + 0.028 * ripple + 0.14 * point.x
     );
-    float edge = 1.0 - smoothstep(0.55, 1.28, length(projected * vec2(0.75, 0.9)));
-    intensity = (0.14 + 0.42 * pow(0.5 + 0.5 * swell, 3.0)) * edge;
+    float edge = 1.0 - smoothstep(0.65, 1.40, length(projected * vec2(0.75, 0.9)));
+    intensity = (0.22 + 0.53 * pow(0.5 + 0.5 * swell, 3.0)) * edge;
     gl_Position = vec4(projected, 0.0, 1.0);
-    gl_PointSize = pixelRatio * (1.05 + 1.55 * pow(0.5 + 0.5 * ripple, 4.0));
+    gl_PointSize = pixelRatio * (1.65 + 1.85 * pow(0.5 + 0.5 * ripple, 4.0));
   }
 `;
 
@@ -31,7 +31,7 @@ const fragmentShader = `
 
   void main() {
     float radius = length(gl_PointCoord - vec2(0.5));
-    float alpha = (1.0 - smoothstep(0.08, 0.5, radius)) * intensity;
+    float alpha = (1.0 - smoothstep(0.16, 0.5, radius)) * intensity;
     gl_FragColor = vec4(tint, alpha);
   }
 `;
