@@ -105,12 +105,12 @@ const NodeDisplay: React.FC<NodeDisplayProps> = ({ nodes, liveData }) => {
   }, [nodes, searchTerm, liveData, selectedGroup, guestDisplay.showPrice]);
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-2.5">
       {/* Control Bar */}
-      <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+      <div className="flex items-center justify-between gap-2">
         {/* Search Box */}
-        <div className="relative flex-1 max-w-lg group">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+        <div className="relative min-w-0 flex-1 max-w-lg group">
+          <Search className="absolute z-1 left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
           <Input
             ref={searchRef}
             placeholder={t("search.placeholder", {
@@ -118,13 +118,13 @@ const NodeDisplay: React.FC<NodeDisplayProps> = ({ nodes, liveData }) => {
             })}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 pr-10 h-11 bg-card border-none shadow-sm focus-visible:ring-2 focus-visible:ring-primary/20 transition-all"
+            className="pl-10 pr-10 h-9 orbita-glass border-border focus-visible:ring-2 focus-visible:ring-primary/20 transition-all"
           />
           {searchTerm && (
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 hover:bg-transparent"
+              className="absolute right-0.5 top-1/2 -translate-y-1/2 h-8 w-8 hover:bg-transparent"
               onClick={() => {
                 setSearchTerm("");
                 searchRef.current?.focus();
@@ -165,7 +165,7 @@ const NodeDisplay: React.FC<NodeDisplayProps> = ({ nodes, liveData }) => {
       </div>
 
       {/* Group Selector & Stats */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         {showGroupSelector && (
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             <Tabs value={selectedGroup} onValueChange={setSelectedGroup} className="w-auto">

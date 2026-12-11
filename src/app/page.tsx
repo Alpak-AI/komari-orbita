@@ -1,7 +1,6 @@
 "use client";
 
 import InstancePage from "@/components/instance/InstancePage";
-import OrbitaHero from "@/components/OrbitaHero";
 import DashboardContent from "@/components/DashboardContent";
 import { useSpaPathname } from "@/hooks/useSpaPathname";
 
@@ -21,13 +20,5 @@ export default function Page() {
     return <InstancePage uuid={parts[1]} />;
   }
   
-  // Default dashboard view
-  return (
-    <div className="orbita-dashboard">
-      <OrbitaHero />
-      <div id="monitor" tabIndex={-1}>
-        <DashboardContent />
-      </div>
-    </div>
-  );
+  return <DashboardContent />;
 }

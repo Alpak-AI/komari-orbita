@@ -1,9 +1,5 @@
 {
   "orbita": {
-    "title": "Infraestrutura",
-    "highlight": "em tempo real.",
-    "description": "Acompanhe a disponibilidade, a carga e o tráfego dos seus servidores.",
-    "openDashboard": "Abrir painel",
     "language": "Idioma",
     "basedOn": "Baseado em"
   },

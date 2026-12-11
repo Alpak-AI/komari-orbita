@@ -18,8 +18,8 @@ const NavBar = () => {
   const { t } = useTranslation();
 
   return (
-    <nav className="orbita-nav sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 transition-all duration-300 shadow-sm">
-      <div className="container mx-auto flex h-16 md:h-20 items-center justify-between px-4">
+    <nav className="orbita-glass sticky top-0 z-50 w-full border-b transition-colors duration-300">
+      <div className="container mx-auto flex h-14 md:h-16 items-center justify-between px-4">
         {/* Logo and Title */}
         <div className="min-w-0">
           <SpaLink href="/" className="flex min-w-0 items-center gap-2.5 hover:opacity-80 transition-opacity">

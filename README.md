@@ -1,6 +1,6 @@
 # Órbita para Komari Monitor
 
-Tema com modo escuro, animação orbital em Three.js e seletor de idioma com **PT**, **EN** e **中文**.
+Tema com modo escuro, ondas de partículas em Three.js e seletor de idioma com **PT**, **EN** e **中文**.
 
 ![Prévia do tema Órbita](preview.png)
 

@@ -299,7 +299,7 @@ const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
   };
 
   const headerStyles = {
-    classic: "pb-2 pt-4 px-4 space-y-0",
+    classic: "pb-1.5 pt-3 px-3 space-y-0",
     modern: "pb-3 pt-3 px-4 space-y-0 bg-primary/5 border-b border-primary/10",
     minimal: "pb-2 pt-4 px-4 space-y-0",
     detailed: "pb-3 pt-5 px-5 space-y-0 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 border-b-2",
@@ -307,7 +307,7 @@ const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
   };
 
   const contentStyles = {
-    classic: "px-4 pb-2 pt-4",
+    classic: "px-3 pb-2 pt-2",
     modern: "px-4 pb-2 pt-4 bg-gradient-to-b from-background/50 to-transparent",
     minimal: "px-4 pb-2 pt-3",
     detailed: "px-5 pb-2 pt-4 bg-gradient-to-b from-background to-muted/10",
@@ -315,7 +315,7 @@ const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
   };
 
   const footerStyles = {
-    classic: "shrink-0 pb-3 pt-0 px-4 flex justify-between items-center",
+    classic: "shrink-0 pb-2 pt-0 px-3 flex justify-between items-center",
     modern: "shrink-0 pb-3 pt-0 px-4 flex justify-between items-center bg-muted/20 border-t",
     minimal: "shrink-0 pb-3 pt-0 px-4 flex justify-between items-center",
     detailed: "shrink-0 pb-4 pt-0 px-5 flex justify-between items-center bg-muted/30 border-t-2",
@@ -595,7 +595,7 @@ const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
           /* ── Classic / Modern / Minimal / Detailed Layouts ── */
           <>
         {/* Charts Grid - layout affects arrangement */}
-        <div className={`grid mb-4 ${
+        <div className={`grid mb-2 ${
           themeConfig.cardLayout === 'minimal' ? 'grid-cols-3 gap-3' :
           themeConfig.cardLayout === 'detailed' ? 'grid-cols-3 gap-4' :
           themeConfig.cardLayout === 'modern' ? 'grid-cols-3 gap-2' :
@@ -622,7 +622,7 @@ const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
         </div>
 
         {/* Network Stats */}
-        <div className={`rounded-lg p-3 space-y-2 text-sm ${
+        <div className={`rounded-lg p-2 space-y-1.5 text-sm ${
           themeConfig.cardLayout === 'modern' ? 'bg-primary/5 border border-primary/10' :
           themeConfig.cardLayout === 'minimal' ? 'bg-background/50 border border-border/30' :
           themeConfig.cardLayout === 'detailed' ? 'bg-muted/40 border-2 border-muted' :
@@ -994,9 +994,9 @@ export const NodeGrid = ({ nodes, liveData }: NodeGridProps) => {
   return (
     <div
       ref={gridRef}
-      className="grid gap-6 py-4 box-border w-full"
+      className="grid gap-2.5 box-border w-full"
       style={{
-        gridTemplateColumns: `repeat(auto-fill, minmax(${NODE_GRID_MIN_COL}px, 1fr))`,
+        gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${NODE_GRID_MIN_COL}px), 1fr))`,
       }}
     >
       {sortedNodes.map((node, index) => {

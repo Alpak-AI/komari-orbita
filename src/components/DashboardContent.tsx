@@ -136,7 +136,7 @@ export default function DashboardContent() {
   const renderTrafficPair = (up: string, down: string) => {
     if (themeConfig.cardLayout === "modern") {
       return (
-        <div className="flex items-center gap-2 whitespace-nowrap">
+        <div className="flex items-center gap-2 flex-wrap">
           <span>↑ {up}</span>
           <span className="text-muted-foreground">/</span>
           <span>↓ {down}</span>
@@ -262,22 +262,25 @@ export default function DashboardContent() {
   }
   //#endregion
 
+  const showMap = mounted && isThemeLoaded && statusCardsVisibility.mapView;
+  const latest = live_data?.data ?? { online: [], data: {} };
+
   return (
-    <div className="container mx-auto px-4 space-y-4">
+    <div className="orbita-dashboard container mx-auto space-y-3 px-4">
       <Callouts />
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         <div className="flex justify-between items-center px-1">
-          <h2 className="text-2xl font-bold tracking-tight">{t("common.dashboard", { defaultValue: "Dashboard" })}</h2>
+          <h1 className="text-xl font-semibold tracking-tight">{t("common.dashboard", { defaultValue: "Dashboard" })}</h1>
         </div>
 
         <div className={`grid ${
-          themeConfig.cardLayout === 'classic' ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4' :
+          themeConfig.cardLayout === 'classic' ? 'grid-cols-2 lg:grid-cols-5 gap-2' :
           themeConfig.cardLayout === 'modern' ? 'grid-cols-1 gap-3 md:grid-cols-2 md:auto-rows-[96px] xl:grid-cols-3' :
           themeConfig.cardLayout === 'minimal' ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3' :
           themeConfig.cardLayout === 'detailed' ? 'grid-cols-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4' :
-          themeConfig.cardLayout === 'compact' ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4' :
-          'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4'
+          themeConfig.cardLayout === 'compact' ? 'grid-cols-2 lg:grid-cols-5 gap-2' :
+          'grid-cols-2 lg:grid-cols-5 gap-2'
         }`}>
           {statusCards
             .filter((card) => card.visible)
@@ -293,21 +296,23 @@ export default function DashboardContent() {
             ))}
         </div>
 
-        {mounted && isThemeLoaded && statusCardsVisibility.mapView && (
-          <NodeMapView
-            nodes={nodeList ?? []}
-            liveData={live_data?.data ?? { online: [], data: {} }}
-            mapOnly
-          />
-        )}
       </div>
 
-      <Suspense fallback={<div className="p-4">{t("nodes.loading", { defaultValue: "Loading nodes..." })}</div>}>
-        <NodeDisplay
-          nodes={nodeList ?? []}
-          liveData={live_data?.data ?? { online: [], data: {} }}
-        />
-      </Suspense>
+      <div className={showMap ? "orbita-workspace" : undefined}>
+        {showMap && (
+          <section className="orbita-map orbita-glass rounded-lg border" aria-labelledby="orbita-map-title">
+            <h2 id="orbita-map-title" className="px-3 pt-3 text-sm font-semibold">
+              {t("common.map", { defaultValue: "Map" })}
+            </h2>
+            <NodeMapView nodes={nodeList ?? []} liveData={latest} mapOnly />
+          </section>
+        )}
+        <div className="min-w-0">
+          <Suspense fallback={<div className="p-4">{t("nodes.loading", { defaultValue: "Loading nodes..." })}</div>}>
+            <NodeDisplay nodes={nodeList ?? []} liveData={latest} />
+          </Suspense>
+        </div>
+      </div>
     </div>
   );
 }
@@ -337,10 +342,10 @@ const TopCard: React.FC<TopCardProps> = ({
       <Card className="overflow-hidden border shadow-sm bg-card hover:shadow-md transition-shadow duration-200">
         {/* Mobile: single line layout */}
         <CardContent className="p-3 sm:hidden">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               {icon}
-              <div className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+              <div className="text-xs font-medium text-muted-foreground">
                 {title}
               </div>
             </div>
@@ -351,13 +356,13 @@ const TopCard: React.FC<TopCardProps> = ({
         </CardContent>
         {/* Desktop: original layout */}
         <div className="hidden sm:block">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-3 pb-1">
             <CardTitle className="text-xs font-medium text-muted-foreground">
               {title}
             </CardTitle>
             {icon}
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-3 pb-3">
             <div className={structuredValue ? "min-w-0" : "text-xl font-bold line-clamp-2"}>{value}</div>
             {description && (
               <p className="text-xs text-muted-foreground mt-1">
@@ -376,10 +381,10 @@ const TopCard: React.FC<TopCardProps> = ({
       <Card className="h-full overflow-hidden border-none shadow-sm bg-gradient-to-br from-card to-card/50 hover:shadow-md transition-all duration-200">
         {/* Mobile: compact single line */}
         <CardContent className="p-3 md:hidden">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <div className="text-primary">{icon}</div>
-              <div className="text-xs font-semibold text-muted-foreground whitespace-nowrap">
+              <div className="text-xs font-semibold text-muted-foreground">
                 {title}
               </div>
             </div>
@@ -416,13 +421,13 @@ const TopCard: React.FC<TopCardProps> = ({
   // Minimal layout: Borderless, clean design
   if (layout === 'minimal') {
     return (
-      <div data-card-blur-surface="true" className="relative rounded-xl bg-gradient-to-br from-muted/40 to-muted/20 hover:from-muted/50 hover:to-muted/30 transition-all duration-200 backdrop-blur-sm border border-border/50">
+      <div data-card-blur-surface="true" className="relative rounded-lg border transition-colors">
         {/* Mobile: compact single line */}
         <div className="p-3 sm:hidden">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <div className="opacity-50 scale-90">{icon}</div>
-              <div className="text-xs font-bold text-muted-foreground uppercase tracking-wide whitespace-nowrap">
+              <div className="text-xs font-bold text-muted-foreground uppercase tracking-wide">
                 {title}
               </div>
             </div>
@@ -458,10 +463,10 @@ const TopCard: React.FC<TopCardProps> = ({
       <Card className="overflow-hidden border-2 shadow-md bg-card hover:shadow-xl hover:border-primary/30 transition-all duration-200">
         {/* Mobile: compact single line */}
         <CardContent className="p-3 sm:hidden">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <div className="text-primary">{icon}</div>
-              <div className="text-xs font-bold text-muted-foreground uppercase tracking-wide whitespace-nowrap">
+              <div className="text-xs font-bold text-muted-foreground uppercase tracking-wide">
                 {title}
               </div>
             </div>
@@ -501,10 +506,10 @@ const TopCard: React.FC<TopCardProps> = ({
       <Card className="overflow-hidden border shadow-sm bg-card hover:shadow-md transition-shadow duration-200">
         {/* Mobile: single line layout */}
         <CardContent className="p-3 sm:hidden">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               {icon}
-              <div className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+              <div className="text-xs font-medium text-muted-foreground">
                 {title}
               </div>
             </div>
@@ -515,13 +520,13 @@ const TopCard: React.FC<TopCardProps> = ({
         </CardContent>
         {/* Desktop: classic-style layout */}
         <div className="hidden sm:block">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 p-3 pb-1">
             <CardTitle className="text-xs font-medium text-muted-foreground">
               {title}
             </CardTitle>
             {icon}
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-3 pb-3">
             <div className={structuredValue ? "min-w-0" : "text-xl font-bold line-clamp-2"}>{value}</div>
             {description && (
               <p className="text-xs text-muted-foreground mt-1">
