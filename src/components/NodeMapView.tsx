@@ -95,6 +95,7 @@ export function NodeMapView({
   );
 
   const projectedMap = useMemo(() => {
+    // The projected shapes depend only on the world dataset, not on KVM metrics.
     const countriesGeo = feature(
       worldCountries50m as never,
       (worldCountries50m as unknown as { objects: { countries: never } }).objects.countries,
@@ -116,14 +117,12 @@ export function NodeMapView({
       .map((country) => {
         const name = country.properties?.name ?? String(country.id ?? "unknown");
         const pathData = pathGenerator(country as never) ?? "";
-        const activeRegion = activeRegionsByMapName.get(name) ?? null;
         const bounds = pathGenerator.bounds(country as never);
         const width = bounds[1][0] - bounds[0][0];
         const height = bounds[1][1] - bounds[0][1];
         const area = pathGenerator.area(country as never);
         const [markerX, markerY] = pathGenerator.centroid(country as never);
         const shouldShowMarker =
-          Boolean(activeRegion) &&
           Number.isFinite(markerX) &&
           Number.isFinite(markerY) &&
           (area < SMALL_REGION_MARKER_AREA_THRESHOLD ||
@@ -132,7 +131,6 @@ export function NodeMapView({
         return {
           name,
           pathData,
-          activeRegion,
           marker:
             shouldShowMarker
               ? {
@@ -149,7 +147,7 @@ export function NodeMapView({
       graticulePath,
       countries,
     };
-  }, [activeRegionsByMapName]);
+  }, []);
 
   const getHoverPosition = useCallback((event: PointerEvent<SVGElement>) => {
     const surfaceRect = mapSurfaceRef.current?.getBoundingClientRect();
@@ -336,7 +334,7 @@ export function NodeMapView({
 
               <g className="node-map-view__country-layer">
                 {projectedMap.countries.map((country) => {
-                  const region = country.activeRegion;
+                  const region = activeRegionsByMapName.get(country.name);
                   const isSelected = hoveredRegion?.regionKey === region?.key;
                   const ariaLabel = region
                     ? t("mapView.countrySummary", {
@@ -368,9 +366,9 @@ export function NodeMapView({
 
               <g className="node-map-view__marker-layer">
                 {projectedMap.countries
-                  .filter((country) => country.activeRegion && country.marker)
+                  .filter((country) => country.marker && activeRegionsByMapName.has(country.name))
                   .map((country) => {
-                    const region = country.activeRegion;
+                    const region = activeRegionsByMapName.get(country.name);
                     const marker = country.marker;
                     if (!region || !marker) {
                       return null;
