@@ -925,5 +925,13 @@
       "stale": "Exchange rates are not the latest",
       "updatedAt": "Exchange rates updated at {{value}}"
     }
+  },
+  "orbita": {
+    "title": "Infrastructure",
+    "highlight": "in real time.",
+    "description": "Track the availability, load and traffic of your servers.",
+    "openDashboard": "Open dashboard",
+    "language": "Language",
+    "basedOn": "Based on"
   }
 }

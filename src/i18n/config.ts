@@ -1,6 +1,7 @@
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
+import pt_BR from "./locales/pt_BR.json";
 import en from "./locales/en.json";
 import zh_CN from "./locales/zh_CN.json";
 import zh_TW from "./locales/zh_TW.json";
@@ -17,6 +18,10 @@ const resources = {
   "en-GB": {
     translation: en,
   },
+  "pt-BR": {
+    translation: pt_BR,
+    name: "Português",
+  },
   zh: {
     translation: zh_CN,
   },
@@ -32,7 +37,6 @@ const resources = {
   },
   "zh-TW": {
     translation: zh_TW,
-    name: "繁體中文",
   },
   zh_TW: {
     translation: zh_TW,
@@ -70,6 +74,9 @@ export function normalizeLanguage(language: string | null | undefined): string |
   }
 
   const baseLanguage = lowerLanguage.split("-")[0];
+  if (baseLanguage === "pt") {
+    return "pt-BR";
+  }
   if (baseLanguage === "zh") {
     return "zh-CN";
   }

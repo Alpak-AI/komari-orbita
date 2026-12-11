@@ -615,7 +615,7 @@ const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
           />
           <AdaptiveChart
             value={diskUsagePercent}
-            label="Disk"
+            label={t("nodeCard.disk")}
             subLabel={themeConfig.showRamDiskTotal ? `${formatBytes(liveData.disk.used)} / ${formatBytes(basic.disk_total)}` : formatBytes(liveData.disk.used)}
             animate
           />

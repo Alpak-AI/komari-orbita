@@ -5,7 +5,7 @@ import LoginDialog from "./Login";
 import ThemeSwitcher from "./ThemeSwitcher";
 import DarkModeToggle from "./DarkModeToggle";
 import SpaLink from "./SpaLink";
-import { Calculator } from "lucide-react";
+import { Calculator, Orbit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -18,22 +18,20 @@ const NavBar = () => {
   const { t } = useTranslation();
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 transition-all duration-300 shadow-sm">
+    <nav className="orbita-nav sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60 transition-all duration-300 shadow-sm">
       <div className="container mx-auto flex h-16 md:h-20 items-center justify-between px-4">
         {/* Logo and Title */}
-        <div className="flex items-center gap-2">
-          <SpaLink href="/" className="flex items-center gap-3 hover:opacity-80 transition-all">
-            <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center shadow-md shadow-primary/20">
-              <span className="text-primary-foreground font-bold text-xl">K</span>
-            </div>
-            <span className="text-xl md:text-2xl font-bold tracking-tight bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              {publicInfo?.sitename}
+        <div className="min-w-0">
+          <SpaLink href="/" className="flex min-w-0 items-center gap-2.5 hover:opacity-80 transition-opacity">
+            <Orbit className="size-7 shrink-0 text-primary" aria-hidden="true" />
+            <span className="truncate text-base font-semibold tracking-tight md:text-xl">
+              {publicInfo?.sitename || "Órbita"}
             </span>
           </SpaLink>
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
           <DarkModeToggle />
           <ThemeSwitcher />
           {guestDisplay.showPrice && guestDisplay.showExpiredAt && (
@@ -50,7 +48,6 @@ const NavBar = () => {
               </span>
             </Button>
           )}
-          <LanguageSwitch />
 
           {publicInfo?.private_site ? (
             <LoginDialog
@@ -61,6 +58,7 @@ const NavBar = () => {
           ) : (
             <LoginDialog />
           )}
+          <LanguageSwitch />
         </div>
       </div>
     </nav>

@@ -925,5 +925,13 @@
       "stale": "匯率非最新",
       "updatedAt": "匯率更新時間 {{value}}"
     }
+  },
+  "orbita": {
+    "title": "基礎架構",
+    "highlight": "即時監控",
+    "description": "追蹤伺服器的可用性、負載和流量。",
+    "openDashboard": "開啟監控面板",
+    "language": "語言",
+    "basedOn": "基於"
   }
 }

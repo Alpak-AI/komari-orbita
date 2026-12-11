@@ -1,0 +1,168 @@
+:root:not([data-color-theme]),
+:root[data-color-theme="default"] {
+  --background: #edf2ec;
+  --foreground: #10291e;
+  --card: #f8fcf7;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #216422;
+  --primary-foreground: #fff;
+  --secondary: #dde9df;
+  --secondary-foreground: var(--foreground);
+  --muted: #e3ebe4;
+  --muted-foreground: #4f665b;
+  --accent: #d7ead9;
+  --accent-foreground: var(--foreground);
+  --border: #c4d5c9;
+  --input: #b6ccbc;
+  --ring: #34733d;
+  --chart-1: #287b40;
+}
+:root.dark:not([data-color-theme]),
+:root.dark[data-color-theme="default"] {
+  --background: #080e12;
+  --foreground: #eef6f0;
+  --card: #101a1c;
+  --card-foreground: var(--foreground);
+  --popover: #142023;
+  --popover-foreground: var(--foreground);
+  --primary: #83f651;
+  --primary-foreground: #0b190d;
+  --secondary: #19292a;
+  --secondary-foreground: var(--foreground);
+  --muted: #19272a;
+  --muted-foreground: #a2b5ad;
+  --accent: #20372e;
+  --accent-foreground: var(--foreground);
+  --border: #263a37;
+  --input: #304842;
+  --ring: #79cf65;
+  --chart-1: #83f651;
+}
+
+.orbita-nav {
+  box-shadow: none;
+}
+
+.orbita-dashboard #monitor {
+  scroll-margin-top: 6rem;
+  outline: none;
+}
+
+.orbita-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  min-height: 24rem;
+  max-width: 92rem;
+  margin: 0 auto clamp(1.5rem, 4vw, 3.5rem);
+  padding: 2.5rem clamp(1.25rem, 5vw, 5rem);
+  border-block: 1px solid var(--border);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 77% 52%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 51%);
+}
+
+.orbita-hero-copy { z-index: 1; }
+
+.orbita-kicker {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, monospace;
+  font-size: .75rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.orbita-kicker span {
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 12px var(--primary);
+}
+
+.orbita-hero h1 {
+  margin: .9rem 0 1.1rem;
+  font-size: clamp(2.65rem, 5.25vw, 5.5rem);
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -.065em;
+  overflow-wrap: anywhere;
+}
+
+.orbita-hero h1 strong {
+  display: block;
+  color: var(--primary);
+  font-weight: inherit;
+}
+
+.orbita-description {
+  max-width: 35ch;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+.orbita-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  margin-top: 1.35rem;
+  padding: .6rem .95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.orbita-jump:hover { background: var(--accent); }
+
+.orbita-scene {
+  position: relative;
+  pointer-events: none;
+  height: clamp(17rem, 29vw, 29rem);
+  color: var(--primary);
+  background-image: radial-gradient(circle, color-mix(in srgb, currentColor 25%, transparent) .6px, transparent .9px);
+  background-size: 15px 15px;
+  mask-image: radial-gradient(ellipse, black 48%, transparent 78%);
+}
+
+.orbita-scene::before,
+.orbita-scene::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  content: "";
+  width: min(72%, 25rem);
+  aspect-ratio: 3 / 1;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-23deg);
+}
+
+.orbita-scene::after {
+  width: min(45%, 15rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 10%, transparent), transparent);
+}
+
+.orbita-scene:has(canvas)::before,
+.orbita-scene:has(canvas)::after { content: none; }
+
+.orbita-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 640px) {
+  .orbita-hero {
+    grid-template-columns: 1fr;
+    padding-block: 1.8rem 0;
+  }
+  .orbita-scene { height: 13rem; }
+}

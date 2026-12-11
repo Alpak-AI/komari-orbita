@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/global.css";
+import "@/orbita.css";
 import { Providers } from "@/components/providers";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";

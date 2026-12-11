@@ -1,15 +1,14 @@
 {
-    "name": "Komari Next",
-    "short": "next",
-    "description": "NextJS theme for Komari Monitor",
-    "version": "1.4.20",
+    "name": "Órbita",
+    "short": "orbita",
+    "description": "An orbital monitoring dashboard based on Komari Next",
+    "version": "1.0.0",
     "author": "tonyliuzj",
-    "url": "https://github.com/tonyliuzj/komari-next",
     "preview": "preview.png",
     "configuration": {
         "name": "Theme Settings",
         "icon": "Palette",
-        "description": "Komari Next theme defaults",
+        "description": "Órbita theme defaults",
         "managedFields": [
             {
                 "key": "colorTheme",
@@ -123,7 +122,7 @@
                     "dark",
                     "system"
                 ],
-                "default": "system"
+                "default": "dark"
             },
             {
                 "key": "language",
@@ -132,8 +131,8 @@
                 "options": [
                     "auto",
                     "en",
-                    "zh-CN",
-                    "zh-TW"
+                    "pt-BR",
+                    "zh-CN"
                 ],
                 "default": "auto"
             },
@@ -343,7 +342,7 @@
                     "zh-CN": "默认外观",
                     "en-US": "Default Appearance"
                 },
-                "default": "system",
+                "default": "dark",
                 "options": "light,dark,system"
             },
             {
@@ -358,7 +357,7 @@
                     "en-US": "Use auto to follow the visitor browser language."
                 },
                 "default": "auto",
-                "options": "auto,en,zh-CN,zh-TW"
+                "options": "auto,en,pt-BR,zh-CN"
             },
             {
                 "key": "backgroundImageUrl",
@@ -626,7 +625,7 @@
                     "zh-CN": "默认外观",
                     "en-US": "Default Appearance"
                 },
-                "default": "system",
+                "default": "dark",
                 "options": "light,dark,system"
             },
             {
@@ -641,7 +640,7 @@
                     "en-US": "Use auto to follow the visitor browser language."
                 },
                 "default": "auto",
-                "options": "auto,en,zh-CN,zh-TW"
+                "options": "auto,en,pt-BR,zh-CN"
             },
             {
                 "key": "backgroundImageUrl",
@@ -913,7 +912,7 @@
                     "zh-CN": "默认外观",
                     "en-US": "Default Appearance"
                 },
-                "default": "system",
+                "default": "dark",
                 "options": "light,dark,system"
             },
             {
@@ -928,7 +927,7 @@
                     "en-US": "Use auto to follow the visitor browser language."
                 },
                 "default": "auto",
-                "options": "auto,en,zh-CN,zh-TW"
+                "options": "auto,en,pt-BR,zh-CN"
             },
             {
                 "key": "backgroundImageUrl",
@@ -1200,7 +1199,7 @@
                     "zh-CN": "默认外观",
                     "en-US": "Default Appearance"
                 },
-                "default": "system",
+                "default": "dark",
                 "options": "light,dark,system"
             },
             {
@@ -1215,7 +1214,7 @@
                     "en-US": "Use auto to follow the visitor browser language."
                 },
                 "default": "auto",
-                "options": "auto,en,zh-CN,zh-TW"
+                "options": "auto,en,pt-BR,zh-CN"
             },
             {
                 "key": "backgroundImageUrl",

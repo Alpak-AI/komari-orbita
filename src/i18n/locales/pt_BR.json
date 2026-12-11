@@ -1,0 +1,615 @@
+{
+  "orbita": {
+    "title": "Infraestrutura",
+    "highlight": "em tempo real.",
+    "description": "Acompanhe a disponibilidade, a carga e o tráfego dos seus servidores.",
+    "openDashboard": "Abrir painel",
+    "language": "Idioma",
+    "basedOn": "Baseado em"
+  },
+  "about": {
+    "ai": "O desenvolvimento do Komari contou com ferramentas de inteligência artificial. Todo código gerado foi revisado e validado por desenvolvedores.",
+    "open_source": "O Komari é distribuído sob a licença MIT e usa os seguintes projetos de código aberto:",
+    "open_source_title": "Licenças de código aberto",
+    "readme_open_in_new_tab": "Abrir README em nova aba",
+    "title": "Sobre"
+  },
+  "chart": {
+    "avg": "Média",
+    "connections": "Conexões",
+    "cpu_usage": "Uso de CPU",
+    "cutPeak": "Suavizar",
+    "cutPeak_tips": "<p>A suavização usa a média móvel exponencial (EWMA) para realçar tendências. Desative-a para ver os valores medidos em cada ponto.</p>",
+    "days": "{{count}} dia",
+    "disk_used": "Disco",
+    "gpu_memory": "Uso de memória da GPU",
+    "hideAll": "Ocultar tudo",
+    "hours": "{{count}} h",
+    "interval": "Intervalo de detecção",
+    "latest": "Mais recente",
+    "loss_tips": "A perda de pacotes é uma estimativa. Volatilidade indica a oscilação da latência e é calculada como (P99 - P50) / max(min(P50, 50), 10).",
+    "lossRate": "Perda",
+    "max": "Máximo",
+    "mem_used": "RAM",
+    "min": "Mínimo",
+    "network_down": "Download",
+    "network_up": "Upload",
+    "process": "Processos",
+    "showAll": "Mostrar tudo",
+    "swap_used": "Swap em uso",
+    "tcp_connections": "TCP",
+    "total": "Amostras",
+    "type": "Tipo",
+    "udp_connections": "UDP",
+    "usage": "Uso",
+    "volatility": "Volatilidade",
+    "days_one": "{{count}} dia",
+    "days_other": "{{count}} dias"
+  },
+  "common": {
+    "about": "Sobre",
+    "action": "Ação",
+    "add": "Adicionar",
+    "added_successfully": "Adicionado com sucesso",
+    "all": "Todos",
+    "annual": "Anual",
+    "biennial": "Bienal",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "confirm": "Confirmar",
+    "confirm_delete": "Confirmar exclusão",
+    "content": "Conteúdo",
+    "dashboard": "Painel",
+    "day": "Dia",
+    "delete": "Excluir",
+    "deleted_successfully": "Excluído",
+    "disabled": "Desativado",
+    "documentation": "Documentação",
+    "done": "Concluído",
+    "edit": "Editar",
+    "empty_error": "Preencha este campo",
+    "enabled": "Ativado",
+    "error": "Erro",
+    "execute": "Executar",
+    "expired": "Expirado",
+    "expired_in": "{{days}} d",
+    "free": "Gratuito",
+    "generate": "Gerar",
+    "group": "Grupo",
+    "have_been_omitted": "{{count}} omitidos",
+    "help": "Ajuda",
+    "home": "Início",
+    "long_term": "Longo prazo",
+    "monthly": "Mensal",
+    "name": "Nome",
+    "none": "Nenhum",
+    "once": "Uma vez",
+    "private_site": "Este site Komari é privado. Entre para continuar.",
+    "quarterly": "Trimestral",
+    "quinquennial": "Quinquenal",
+    "real_time": "Tempo real",
+    "remark": "Observação",
+    "save": "Salvar",
+    "search": "Buscar",
+    "select": "Selecionar",
+    "selected": "{{count}} selecionados",
+    "semi_annual": "Semestral",
+    "server": "Servidor",
+    "status": "Status",
+    "success": "Sucesso",
+    "tags": "Etiquetas",
+    "tagsDescription": "Separe as etiquetas com ponto e vírgula",
+    "tagsTips": "Separe as etiquetas com ponto e vírgula. Para especificar uma cor, use &lt;color&gt; no fim da etiqueta, por exemplo 1Gbps&lt;green&gt;.",
+    "threshold": "Limite",
+    "triennial": "Trienal",
+    "update": "Atualizar",
+    "update_available": "Nova versão disponível",
+    "updated_successfully": "Atualizado com sucesso",
+    "weight": "Peso",
+    "map": "Mapa"
+  },
+  "color": {
+    "amber": "Âmbar",
+    "blue": "Azul",
+    "bronze": "Bronze",
+    "brown": "Marrom",
+    "crimson": "Carmesim",
+    "cyan": "Ciano",
+    "gold": "Dourado",
+    "grass": "Verde-claro",
+    "gray": "Cinza",
+    "green": "Verde",
+    "indigo": "Índigo",
+    "iris": "Íris",
+    "jade": "Jade",
+    "lime": "Lima",
+    "mint": "Menta",
+    "orange": "Laranja",
+    "pink": "Rosa",
+    "plum": "Ameixa",
+    "purple": "Roxo",
+    "red": "Vermelho",
+    "ruby": "Rubi",
+    "sky": "Azul-céu",
+    "teal": "Verde-azulado",
+    "tomato": "Tomate",
+    "violet": "Violeta",
+    "yellow": "Amarelo"
+  },
+  "login": {
+    "desc": "Entre no painel do Komari.",
+    "login_with": "Entrar com {{provider}}",
+    "login_with_github": "Entrar com GitHub",
+    "password": "Senha",
+    "password_placeholder": "Digite sua senha",
+    "title": "Entrar",
+    "two_factor": "Autenticação de dois fatores",
+    "username": "Usuário",
+    "required": "Preencha o usuário e a senha.",
+    "failed": "Falha ao entrar.",
+    "network_error": "Erro de rede.",
+    "logging_in": "Entrando..."
+  },
+  "nodeCard": {
+    "actions": "Ações",
+    "arch": "Arquitetura",
+    "basicInfo": "Informações básicas",
+    "chart": "Gráfico",
+    "clickToViewPing": "Ver gráfico de ping",
+    "cpu": "CPU",
+    "disk": "Disco",
+    "groupNodes": "Grupo {{group}}: {{online}} de {{total}} servidores on-line",
+    "kernelVersion": "Versão do kernel",
+    "last_updated": "Última atualização",
+    "load": "Carga",
+    "monitoring": "Monitoramento",
+    "name": "Nome do servidor",
+    "networkDownloadSpeed": "Velocidade de download",
+    "networkSpeed": "Velocidade de rede",
+    "networkTraffic": "Rede e tráfego",
+    "networkUploadSpeed": "Velocidade de upload",
+    "noPingData": "Sem dados de ping",
+    "offline": "Off-line",
+    "online": "On-line",
+    "pingStats": "Estatísticas de ping (24 h)",
+    "os": "Sistema operacional",
+    "ping": "Ping",
+    "price": "Preço",
+    "ram": "RAM",
+    "resourceUsage": "Uso de recursos",
+    "sortTooltip": "Alternar ordem: crescente, decrescente e padrão",
+    "status": "Status",
+    "swap": "Swap",
+    "temperature": "Temperatura",
+    "time_day": "d",
+    "time_hour": "h",
+    "time_minute": "min",
+    "time_second": "s",
+    "totalDownload": "Download total",
+    "totalNodes": "{{online}} de {{total}} servidores on-line",
+    "totalTraffic": "Tráfego",
+    "totalTransfer": "Transferência total",
+    "totalUpload": "Upload total",
+    "uptime": "Tempo em atividade",
+    "virtualization": "Virtualização",
+    "expires_at": "Vencimento",
+    "latency": "Latência"
+  },
+  "nodes": {
+    "empty": "Nenhum servidor disponível",
+    "loading": "Carregando servidores..."
+  },
+  "pwa": {
+    "browser": "Modo navegador",
+    "can_install": "Instalação disponível",
+    "install": "Instalar",
+    "install_prompt_desc": "Adicione à tela inicial para acesso rápido",
+    "install_prompt_title": "Instalar Komari Monitor",
+    "install_status": "Status da instalação",
+    "installed": "Instalado",
+    "installed_hint": "Acesse o aplicativo pela tela inicial do dispositivo.",
+    "later": "Mais tarde",
+    "network_status": "Status da rede",
+    "no": "Não",
+    "not_installed": "Não instalado",
+    "offline_hint": "Você está off-line. Alguns recursos podem estar indisponíveis.",
+    "running_mode": "Modo de execução",
+    "standalone": "Modo independente",
+    "title": "Status do aplicativo",
+    "update_now": "Atualizar agora",
+    "update_prompt_desc": "Atualize para acessar os recursos mais recentes.",
+    "update_prompt_title": "Nova versão disponível",
+    "yes": "Sim"
+  },
+  "search": {
+    "no_results": "Nenhum servidor corresponde à busca",
+    "placeholder": "Buscar por nome, região ou sistema operacional…",
+    "results": "{{count}} de {{total}} servidores encontrados",
+    "try_different": "Tente outros termos de busca"
+  },
+  "themeCustomizer": {
+    "themeSettings": "Configurações do tema",
+    "colorTheme": "Paleta de cores",
+    "cardLayout": "Layout dos cartões",
+    "cardDesign": "Estilo dos cartões",
+    "cardBackground": "Fundo dos cartões",
+    "cardBlur": "Desfoque dos cartões",
+    "cardBlurType": "Tipo de desfoque",
+    "cardBlurIntensity": "Transparência",
+    "cardExtraBlurIntensity": "Desfoque adicional",
+    "statusDesign": "Indicadores de status",
+    "graphDesign": "Estilo do gráfico",
+    "showRamDiskTotal": "Mostrar capacidade de RAM e disco",
+    "showRamDiskTotalDescription": "Exibe o uso e a capacidade total da RAM e do disco.",
+    "backgroundImage": "Imagem de fundo",
+    "backgroundImagePlaceholder": "Digite a URL da imagem",
+    "backgroundBlur": "Desfoque do fundo",
+    "backgroundBlurType": "Tipo de desfoque",
+    "backgroundBlurIntensity": "Intensidade",
+    "apply": "Aplicar",
+    "clear": "Limpar",
+    "guestDisplay": {
+      "title": "Visibilidade para visitantes",
+      "showPrice": "Mostrar preços aos visitantes",
+      "showPriceDescription": "Exibe o preço do servidor aos visitantes.",
+      "showExpiredAt": "Mostrar vencimento aos visitantes",
+      "showExpiredAtDescription": "Exibe o vencimento do servidor aos visitantes."
+    },
+    "colorThemes": {
+      "default": "Padrão",
+      "ocean": "Oceano",
+      "sunset": "Pôr do sol",
+      "forest": "Floresta",
+      "midnight": "Meia-noite",
+      "rose": "Rosa"
+    },
+    "backgroundBlurTypes": {
+      "soft": {
+        "label": "Suave",
+        "description": "Desfoque leve"
+      },
+      "glass": {
+        "label": "Vidro",
+        "description": "Efeito de vidro fosco"
+      }
+    },
+    "cardLayouts": {
+      "classic": {
+        "label": "Clássico",
+        "description": "Cartão tradicional"
+      },
+      "compact": {
+        "label": "Compacto",
+        "description": "Mais informações em menos espaço"
+      },
+      "modern": {
+        "label": "Moderno",
+        "description": "Ícone à esquerda"
+      },
+      "minimal": {
+        "label": "Minimalista",
+        "description": "Layout sem bordas"
+      },
+      "detailed": {
+        "label": "Detalhado",
+        "description": "Ícone centralizado no topo"
+      }
+    },
+    "cardDesigns": {
+      "default": {
+        "label": "Padrão",
+        "description": "Estatísticas de ping em texto"
+      },
+      "qualityBars": {
+        "label": "Barras de histórico",
+        "description": "Histórico de latência e perda de pacotes"
+      }
+    },
+    "statusDesigns": {
+      "default": {
+        "label": "Padrão",
+        "description": "Valores padrão nos cartões de status"
+      },
+      "speed": {
+        "label": "Velocímetro",
+        "description": "Indicador de velocidade de envio e recebimento"
+      }
+    },
+    "graphDesigns": {
+      "circle": {
+        "label": "Circular",
+        "description": "Progresso circular"
+      },
+      "progress": {
+        "label": "Barra de progresso",
+        "description": "Progresso linear"
+      },
+      "bar": {
+        "label": "Gráfico de barras",
+        "description": "Barras verticais"
+      },
+      "minimal": {
+        "label": "Minimalista",
+        "description": "Texto simples"
+      }
+    },
+    "backgroundMaskOpacity": "Opacidade da sobreposição",
+    "backgroundMaskOpacityHint": "Aplica branco no modo claro ou preto no modo escuro para melhorar a legibilidade."
+  },
+  "time": {
+    "ago": "atrás",
+    "minute": "minuto",
+    "second": "segundo"
+  },
+  "view": {
+    "mode": "Modo de exibição"
+  },
+  "mapView": {
+    "title": "Distribuição global",
+    "servers": "{{count}} servidores",
+    "online": "{{count}} on-line",
+    "offline": "{{count}} off-line",
+    "activeCountries": "{{count}} países ou regiões ativos",
+    "ariaLabel": "Mapa de distribuição dos servidores",
+    "countrySummary": "{{name}}: {{total}} servidores, {{online}} on-line e {{offline}} off-line",
+    "legend": {
+      "online": "Todos on-line",
+      "partial": "Parcialmente on-line",
+      "offline": "Todos off-line"
+    },
+    "status": {
+      "online": "On-line",
+      "offline": "Off-line",
+      "partial": "Parcialmente on-line"
+    },
+    "unmappedRegions": "Regiões fora do mapa",
+    "unmappedCount": "{{count}} itens",
+    "regionNodes": "{{count}} servidores nesta região",
+    "stats": {
+      "nodes": "Servidores"
+    },
+    "unclassified": "Sem classificação",
+    "viewDetails": "Ver detalhes de {{name}}",
+    "emptySelectionTitle": "Nenhuma região disponível no mapa",
+    "emptySelectionDescription": "Esses servidores entram na contagem. As regiões cadastradas ainda não correspondem às regiões do mapa.",
+    "regionUnknown": "Não definida"
+  },
+  "nodeDisplay": {
+    "remainingValueCalculator": "Calculadora de valor residual",
+    "defaultView": "Visualização padrão",
+    "grid": "Grade",
+    "table": "Tabela"
+  },
+  "remainingValue": {
+    "title": "Calculadora de valor residual",
+    "description": "Consulte o valor residual dos servidores e converta moedas.",
+    "total": "Valor residual total",
+    "totalValue": "Valor total",
+    "monthlyCost": "Custo mensal",
+    "placeholderPending": "Aguardando conversão",
+    "refreshRates": "Atualizar cotações",
+    "rateProvider": "As cotações vêm do Frankfurter e são consultadas ao abrir a calculadora.",
+    "errorRatesUnavailable": "Não foi possível consultar as cotações",
+    "billingCycle": {
+      "once": "Pagamento único",
+      "days": "{{count}} dias"
+    },
+    "remainingTime": {
+      "longTerm": "Longo prazo",
+      "oneTime": "Pagamento único",
+      "value": "{{days}} dias e {{hours}} horas"
+    },
+    "skipReason": {
+      "missing_price": "Preço ausente",
+      "missing_currency": "Moeda ausente",
+      "unsupported_currency": "Moeda indisponível",
+      "missing_expired_at": "Vencimento ausente",
+      "invalid_expired_at": "Formato de vencimento inválido",
+      "unsupported_billing_cycle": "Ciclo de cobrança ausente",
+      "default": "Informações incompletas"
+    },
+    "card": {
+      "originalPrice": "Preço original {{amount}} por {{cycle}}",
+      "remainingTime": "Tempo restante {{value}}",
+      "originalValue": "Valor na moeda original {{amount}}",
+      "skipReason": "Motivo da exclusão",
+      "expiredValue": "Valor residual zero"
+    },
+    "filter": {
+      "all": "Todos ({{count}})",
+      "active": "Incluídos ({{count}})",
+      "skipped": "Excluídos ({{count}})",
+      "expired": "Expirados ({{count}})"
+    },
+    "section": {
+      "active": "Servidores incluídos",
+      "skipped": "Servidores excluídos",
+      "expired": "Servidores expirados"
+    },
+    "empty": {
+      "none": "Nenhum servidor para exibir",
+      "active": "Nenhum servidor incluído",
+      "skipped": "Nenhum servidor excluído",
+      "expired": "Nenhum servidor expirado"
+    },
+    "rateStatus": {
+      "loading": "Aguardando cotações",
+      "stale": "Cotações desatualizadas",
+      "updatedAt": "Cotações atualizadas em {{value}}"
+    }
+  },
+  "close": "Fechar",
+  "copy": "Copiar",
+  "copy_success": "Copiado!",
+  "current_online": "Servidores on-line",
+  "current_time": "Hora atual",
+  "delete": "Excluir",
+  "go_to_home": "Ir para o início",
+  "home_title": "Komari Monitor",
+  "just_now": "Agora mesmo",
+  "loading": "Carregando",
+  "network_speed": "Velocidade da rede",
+  "page_not_found": "Página não encontrada.",
+  "region_overview": "Regiões ativas",
+  "save": "Salvar",
+  "select": "Selecionar",
+  "status_settings": "Configurações de status",
+  "traffic_overview": "Tráfego total",
+  "warn_https": "A conexão usa HTTP e pode expor dados sensíveis. Use HTTPS para proteger os dados e habilitar a cópia.",
+  "warn_websocket": "Falha no RPC2. Verifique a conexão e o estado do servidor.",
+  "theme": {
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "toggle": "Alternar modo de cor"
+  },
+  "warn_https_desc": "A conexão usa HTTP e pode expor dados sensíveis. Use HTTPS para proteger os dados e habilitar a cópia.",
+  "warn_websocket_desc": "Falha no RPC2. Verifique a conexão e o estado do servidor.",
+  "account": {
+    "2fa_disabled": "A autenticação de dois fatores está desativada",
+    "2fa_enabled": "A autenticação de dois fatores está ativada",
+    "2fa_otp_input_prompt": "Digite o código temporário do seu aplicativo autenticador",
+    "2fa_qr_code_hint": "Escaneie o código QR com seu aplicativo autenticador para configurar a autenticação de dois fatores",
+    "change_password_button": "Alterar senha",
+    "change_password_title": "Alterar senha",
+    "change_username_button": "Alterar",
+    "change_username_title": "Alterar nome de usuário",
+    "disable_2fa": "Desativar 2FA",
+    "disable_2fa_confirmation": "Desativar autenticação de dois fatores?",
+    "enable_2fa": "Ativar 2FA",
+    "greeting": "Olá, {{username}}! O que deseja fazer hoje?",
+    "new_password": "Nova senha",
+    "new_password_repeat": "Repita a senha",
+    "otp_empty_error": "Digite o código de autenticação",
+    "password_empty_error": "Digite uma senha",
+    "password_mismatch_error": "As senhas não coincidem",
+    "password_strength_error": "A senha deve conter letras maiúsculas, minúsculas e números",
+    "password_too_short_error": "Use pelo menos 8 caracteres",
+    "qr_fetch_error": "Não foi possível carregar o código QR",
+    "title": "Conta"
+  },
+  "account_settings": {
+    "bind_github": "Vincular conta GitHub",
+    "bind_sso": "Vincular conta externa",
+    "cancel": "Cancelar",
+    "confirm_unbind": "Confirmar desvinculação",
+    "download_backup": "Baixar backup",
+    "github_account": "Conta GitHub",
+    "github_auth_failed": "Falha na autenticação com o GitHub",
+    "github_bound": "Vinculada",
+    "github_not_bound": "Conta GitHub não vinculada",
+    "github_unbound": "Desvinculada",
+    "looking_for_backup": "O backup está em Configurações → Site → Backup.",
+    "sso_account": "Conta externa",
+    "sso_auth_failed": "Falha na autenticação SSO",
+    "sso_bound": "Conta externa vinculada",
+    "sso_not_bound": "Desvinculada",
+    "sso_unbound": "Desvinculada",
+    "unbind_github": "Desvincular conta GitHub",
+    "unbind_github_failed": "Falha ao desvincular a conta GitHub",
+    "unbind_github_success": "Conta GitHub desvinculada",
+    "unbind_github_warning": "Ao desvincular a conta GitHub, você perderá essa forma de entrar. Deseja continuar?",
+    "unbind_sso": "Desvincular conta externa",
+    "unbind_sso_failed": "Falha ao desvincular conta",
+    "unbind_sso_success": "Conta desvinculada",
+    "unbind_sso_warning": "Desvincular a conta {{provider}}?",
+    "unknown_error": "Erro desconhecido",
+    "upload_backup": "Enviar backup",
+    "upload_failed": "Falha no envio. Use um arquivo .zip",
+    "upload_success": "Enviado com sucesso"
+  },
+  "command_clipboard": {
+    "title": "Área de transferência de comandos"
+  },
+  "exec": {
+    "allCompleted": "Todas as tarefas concluídas",
+    "command": "Executar comando",
+    "commandPlaceholder": "whoami",
+    "description": "Executar comandos remotamente nos servidores selecionados",
+    "errors": {
+      "emptyCommand": "Digite um comando.",
+      "executionFailed": "Falha na execução",
+      "noNodes": "Selecione ao menos um servidor."
+    },
+    "execute": "Execução remota",
+    "executing": "Executando",
+    "pollingTimeout": "Tempo limite atingido",
+    "results": "Resultado da execução",
+    "selectedNodes": "Servidor selecionado",
+    "selectNodes": "Selecionar servidor",
+    "status": {
+      "failed": "Falhou",
+      "running": "Em execução",
+      "success": "Concluída",
+      "timeout": "Tempo limite atingido"
+    },
+    "success": "Execução concluída",
+    "taskStarted": "Tarefa iniciada.",
+    "title": "Execução remota"
+  },
+  "loadAlert": {
+    "metric": "Métrica",
+    "ratio": "Proporção",
+    "threshold_placeholder": "Digite 80 para 80%",
+    "title": "Alerta de carga"
+  },
+  "log": {
+    "title": "Registro"
+  },
+  "logs": {
+    "title": "Registros"
+  },
+  "notification": {
+    "load": {
+      "title": "Carga"
+    },
+    "offline": {
+      "batch_edit": "Editar em lote",
+      "cooldown": "Intervalo entre alertas",
+      "full_title": "Configuração dos alertas de indisponibilidade",
+      "grace_period": "Período de tolerância",
+      "grace_period_tip": "Períodos menores que 45 segundos podem impedir o envio a tempo de alertas de retorno.",
+      "last_notified": "Último aviso",
+      "never_triggered": "Nunca acionado",
+      "tips": "O alerta de indisponibilidade é enviado quando o cliente fica desconectado por mais tempo que o período de tolerância.",
+      "title": "Indisponibilidade"
+    },
+    "title": "Notificação"
+  },
+  "ping": {
+    "disk_usage_estimate": "Espaço estimado em disco",
+    "disk_usage_with_settings": "Para reter os dados por {{hour}} h, reserve {{space}} em disco.",
+    "interval": "Intervalo",
+    "server_view": "Visualização por servidor",
+    "target": "Alvo",
+    "task": "Tarefa",
+    "task_view": "Visualização por tarefa",
+    "title": "Latência",
+    "type": "Tipo"
+  },
+  "sessions": {
+    "actions": "Ações",
+    "active_sessions": "Sessões ativas",
+    "cancel": "Cancelar",
+    "confirm_delete": "Confirmar exclusão",
+    "created_at": "Criada em",
+    "current": "(Atual)",
+    "delete_all": "Excluir todas as sessões",
+    "delete_all_desc": "Todas as sessões serão excluídas. Continuar?",
+    "delete_one_desc": "Excluir esta sessão?",
+    "expires_at": "Expira em",
+    "last_login": "Último acesso",
+    "last_user_agent": "Último agente de usuário",
+    "latest_ip": "Último IP",
+    "latest_online": "Visto on-line pela última vez",
+    "loading": "Carregando...",
+    "login_method": "Método de login",
+    "session_id": "ID da sessão",
+    "title": "Sessões"
+  },
+  "terminal": {
+    "disconnect": "Desconectado",
+    "no_active_connection": "Sem conexão ativa",
+    "title": "Terminal"
+  }
+}
