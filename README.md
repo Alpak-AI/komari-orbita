@@ -6,7 +6,7 @@ Tema com modo escuro, animação orbital em Three.js e seletor de idioma com **P
 
 ## Instalação
 
-Baixe o ZIP na [release v1.0.0](https://github.com/Alpak-AI/komari-orbita/releases/tag/v1.0.0). No painel administrativo do Komari, envie o arquivo na seção **Temas** e ative **Órbita**.
+Baixe o ZIP na [release mais recente](https://github.com/Alpak-AI/komari-orbita/releases/latest). No painel administrativo do Komari, envie o arquivo na seção **Temas** e ative **Órbita**.
 
 ## Desenvolvimento
 
