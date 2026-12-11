@@ -1,7 +1,6 @@
 {
   "orbita": {
-    "language": "Idioma",
-    "basedOn": "Baseado em"
+    "language": "Idioma"
   },
   "about": {
     "ai": "O desenvolvimento do Komari contou com ferramentas de inteligência artificial. Todo código gerado foi revisado e validado por desenvolvedores.",

@@ -927,7 +927,6 @@
     }
   },
   "orbita": {
-    "language": "語言",
-    "basedOn": "基於"
+    "language": "語言"
   }
 }
