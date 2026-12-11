@@ -42,6 +42,8 @@
 }
 
 .orbita-particles {
+  --particle-strong: color-mix(in srgb, var(--primary) 74%, transparent);
+  --particle-soft: color-mix(in srgb, var(--primary) 44%, transparent);
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -52,13 +54,18 @@
     radial-gradient(ellipse at 82% 85%, color-mix(in srgb, var(--primary) 6%, transparent), transparent 52%);
 }
 
+:root:not(.dark) .orbita-particles {
+  --particle-strong: rgb(10 117 31 / 95%);
+  --particle-soft: rgb(10 117 31 / 72%);
+}
+
 .orbita-particles:not([data-webgl="ready"])::before {
   content: "";
   position: absolute;
   inset: -12%;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--primary) 74%, transparent) 0.65px, transparent 1.45px) 0 0 / 19px 17px,
-    radial-gradient(circle, color-mix(in srgb, var(--primary) 44%, transparent) 0.7px, transparent 1.4px) 9px 8px / 23px 19px;
+    radial-gradient(circle, var(--particle-strong) 0.65px, transparent 1.45px) 0 0 / 19px 17px,
+    radial-gradient(circle, var(--particle-soft) 0.7px, transparent 1.4px) 9px 8px / 23px 19px;
   mask-image:
     radial-gradient(ellipse at 25% 46%, black, transparent 45%),
     radial-gradient(ellipse at 81% 70%, black, transparent 36%);

@@ -27,11 +27,12 @@ const vertexShader = `
 
 const fragmentShader = `
   uniform vec3 tint;
+  uniform float opacityGain;
   varying float intensity;
 
   void main() {
     float radius = length(gl_PointCoord - vec2(0.5));
-    float alpha = (1.0 - smoothstep(0.16, 0.5, radius)) * intensity;
+    float alpha = (1.0 - smoothstep(0.16, 0.5, radius)) * min(1.0, intensity * opacityGain);
     gl_FragColor = vec4(tint, alpha);
   }
 `;
@@ -77,6 +78,7 @@ export default function FlowParticles() {
         aspect: { value: 1 },
         pixelRatio: { value: Math.min(window.devicePixelRatio, 1.5) },
         tint: { value: new three.Vector3() },
+        opacityGain: { value: 1 },
       };
       const material = new three.ShaderMaterial({
         uniforms,
@@ -103,8 +105,13 @@ export default function FlowParticles() {
       };
       const root = document.documentElement;
       const updateTint = () => {
-        if (root.classList.contains("dark")) uniforms.tint.value.set(0.29, 0.97, 0.24);
-        else uniforms.tint.value.set(0.12, 0.47, 0.10);
+        if (root.classList.contains("dark")) {
+          uniforms.tint.value.set(0.29, 0.97, 0.24);
+          uniforms.opacityGain.value = 1;
+        } else {
+          uniforms.tint.value.set(0.04, 0.46, 0.12);
+          uniforms.opacityGain.value = 1.5;
+        }
         draw();
       };
       const palette = new MutationObserver(updateTint);
