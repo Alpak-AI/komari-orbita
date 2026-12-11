@@ -238,9 +238,10 @@ interface NodeProps {
   live: Record | undefined;
   online: boolean;
   pingStatsEnabled?: boolean;
+  dense?: boolean;
 }
 
-const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
+const Node = ({ basic, live, online, pingStatsEnabled = false, dense = false }: NodeProps) => {
   const [t] = useTranslation();
   const { guestDisplay, themeConfig } = useTheme();
   const pingStats = usePingStats(basic.uuid, 24, pingStatsEnabled);
@@ -288,6 +289,57 @@ const Node = ({ basic, live, online, pingStatsEnabled = false }: NodeProps) => {
     basic.traffic_limit,
     trafficLimitType
   );
+
+  if (dense) {
+    const measurements = [
+      { label: "CPU", value: liveData.cpu.usage },
+      { label: t("nodeCard.ram"), value: memoryUsagePercent },
+      { label: t("nodeCard.disk"), value: diskUsagePercent },
+    ];
+    const traffic = basic.traffic_limit > 0
+      ? `${formatBytes(trafficUsed)} / ${formatBytes(basic.traffic_limit)}`
+      : formatBytes(liveData.network.totalUp + liveData.network.totalDown);
+
+    return (
+      <Card id={basic.uuid} className="w-full min-w-0 p-2.5">
+        <div className="flex items-center gap-1.5">
+          <Flag flag={basic.region} />
+          <SpaLink href={`/instance/${basic.uuid}`} className="min-w-0 flex-1 hover:text-primary" title={basic.name}>
+            <h3 className="truncate text-sm font-semibold">{basic.name}</h3>
+          </SpaLink>
+          <Badge variant={online ? "default" : "destructive"} className="shrink-0 px-1.5 text-[10px]">
+            {online ? t("nodeCard.online") : t("nodeCard.offline")}
+          </Badge>
+        </div>
+        <div className="mt-1 flex flex-wrap gap-x-2 text-[11px] text-muted-foreground">
+          <span>{getOSName(basic.os)}</span>
+          {liveData.uptime > 0 && <span>{formatUptime(liveData.uptime, t)}</span>}
+        </div>
+        <dl className="my-2 grid grid-cols-3 gap-2">
+          {measurements.map(({ label, value }) => {
+            const usage = Math.min(100, Math.max(0, value));
+            return (
+              <div key={label} className="min-w-0">
+                <dt className="truncate text-[11px] text-muted-foreground">{label}</dt>
+                <dd className="font-mono text-xs tabular-nums">{Math.round(usage)}%</dd>
+                <div className="mt-1 h-1 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
+                  <div className="h-full rounded-full bg-primary" style={{ width: `${usage}%` }} />
+                </div>
+              </div>
+            );
+          })}
+        </dl>
+        <div className="flex flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] text-muted-foreground" aria-label={t("nodeCard.networkSpeed")}>
+          <span className="text-green-600 dark:text-green-400">↑ {uploadSpeed}/s</span>
+          <span className="text-blue-600 dark:text-blue-400">↓ {downloadSpeed}/s</span>
+        </div>
+        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-1.5 text-[11px]">
+          <span className="text-muted-foreground">{t("nodeCard.totalTraffic")}</span>
+          <span className="font-mono">{traffic}</span>
+        </div>
+      </Card>
+    );
+  }
 
   // Layout-specific styles
   const cardStyles = {
@@ -750,6 +802,7 @@ export default Node;
 type NodeGridProps = {
   nodes: NodeBasicInfo[];
   liveData: LiveData;
+  dense?: boolean;
 };
 
 type QueuedPingStatsRow = {
@@ -758,11 +811,24 @@ type QueuedPingStatsRow = {
 };
 
 const NODE_GRID_MIN_COLUMN_WIDTH = 320;
-const NODE_GRID_GAP = 24;
 const PING_STATS_ROW_LOAD_DELAY_MS = 400;
 const PING_STATS_ROW_ROOT_MARGIN = "360px 0px";
 
-export const NodeGrid = ({ nodes, liveData }: NodeGridProps) => {
+const desktopDashboard = "(min-width: 1200px)";
+
+function subscribeToDesktopDashboard(callback: () => void) {
+  const query = window.matchMedia(desktopDashboard);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+export const NodeGrid = ({ nodes, liveData, dense = false }: NodeGridProps) => {
+  const wide = React.useSyncExternalStore(
+    subscribeToDesktopDashboard,
+    () => window.matchMedia(desktopDashboard).matches,
+    () => false,
+  );
+  const compactCards = dense && wide;
   const gridRef = React.useRef<HTMLDivElement | null>(null);
   const [columns, setColumns] = React.useState(1);
   const { themeConfig } = useTheme();
@@ -892,12 +958,8 @@ export const NodeGrid = ({ nodes, liveData }: NodeGridProps) => {
     if (!grid) return;
 
     const updateColumns = () => {
-      const computedStyle = window.getComputedStyle(grid);
-      const columnGap = Number.parseFloat(computedStyle.columnGap) || NODE_GRID_GAP;
-      const nextColumns = Math.max(
-        1,
-        Math.floor((grid.clientWidth + columnGap) / (NODE_GRID_MIN_COL + columnGap))
-      );
+      const tracks = window.getComputedStyle(grid).gridTemplateColumns;
+      const nextColumns = Math.max(1, tracks.split(" ").filter((track) => track.endsWith("px")).length);
       setColumns((previous) => (previous === nextColumns ? previous : nextColumns));
     };
 
@@ -994,9 +1056,9 @@ export const NodeGrid = ({ nodes, liveData }: NodeGridProps) => {
   return (
     <div
       ref={gridRef}
-      className="grid gap-2.5 box-border w-full"
+      className="orbita-node-grid grid gap-2.5 box-border w-full"
       style={{
-        gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${NODE_GRID_MIN_COL}px), 1fr))`,
+        gridTemplateColumns: `var(--orbita-node-columns, repeat(auto-fill, minmax(min(100%, ${NODE_GRID_MIN_COL}px), 1fr)))`,
       }}
     >
       {sortedNodes.map((node, index) => {
@@ -1017,7 +1079,8 @@ export const NodeGrid = ({ nodes, liveData }: NodeGridProps) => {
               basic={node}
               live={nodeData}
               online={isOnline}
-              pingStatsEnabled={pingStatsActiveNodes.has(node.uuid)}
+              dense={compactCards}
+              pingStatsEnabled={!compactCards && pingStatsActiveNodes.has(node.uuid)}
             />
           </div>
         );

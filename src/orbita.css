@@ -125,3 +125,18 @@
 .orbita-map .node-map-view__svg .node-map-view__ocean {
   fill: color-mix(in srgb, var(--card) 55%, transparent);
 }
+
+@media (min-width: 1200px) {
+  .orbita-dashboard--dense .orbita-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.65fr);
+  }
+
+  .orbita-dashboard--dense .orbita-status-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .orbita-dashboard--dense .orbita-node-grid {
+    --orbita-node-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}

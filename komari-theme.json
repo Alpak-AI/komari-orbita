@@ -2,7 +2,7 @@
     "name": "Órbita",
     "short": "orbita",
     "description": "An orbital monitoring dashboard based on Komari Next",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "author": "tonyliuzj",
     "preview": "preview.png",
     "configuration": {

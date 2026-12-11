@@ -262,11 +262,12 @@ export default function DashboardContent() {
   }
   //#endregion
 
+  const dense = (nodeList?.length ?? 0) >= 5;
   const showMap = mounted && isThemeLoaded && statusCardsVisibility.mapView;
   const latest = live_data?.data ?? { online: [], data: {} };
 
   return (
-    <div className="orbita-dashboard container mx-auto space-y-3 px-4">
+    <div className={`orbita-dashboard container mx-auto space-y-3 px-4${dense ? " orbita-dashboard--dense" : ""}`}>
       <Callouts />
 
       <div className="flex flex-col gap-3">
@@ -274,7 +275,7 @@ export default function DashboardContent() {
           <h1 className="text-xl font-semibold tracking-tight">{t("common.dashboard", { defaultValue: "Dashboard" })}</h1>
         </div>
 
-        <div className={`grid ${
+        <div className={`orbita-status-grid grid ${
           themeConfig.cardLayout === 'classic' ? 'grid-cols-2 lg:grid-cols-5 gap-2' :
           themeConfig.cardLayout === 'modern' ? 'grid-cols-1 gap-3 md:grid-cols-2 md:auto-rows-[96px] xl:grid-cols-3' :
           themeConfig.cardLayout === 'minimal' ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3' :
@@ -309,7 +310,7 @@ export default function DashboardContent() {
         )}
         <div className="min-w-0">
           <Suspense fallback={<div className="p-4">{t("nodes.loading", { defaultValue: "Loading nodes..." })}</div>}>
-            <NodeDisplay nodes={nodeList ?? []} liveData={latest} />
+            <NodeDisplay nodes={nodeList ?? []} liveData={latest} dense={dense} />
           </Suspense>
         </div>
       </div>

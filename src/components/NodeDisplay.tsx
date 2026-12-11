@@ -19,9 +19,10 @@ import { cn } from "@/lib/utils";
 interface NodeDisplayProps {
   nodes: NodeBasicInfo[];
   liveData: LiveData;
+  dense?: boolean;
 }
 
-const NodeDisplay: React.FC<NodeDisplayProps> = ({ nodes, liveData }) => {
+const NodeDisplay: React.FC<NodeDisplayProps> = ({ nodes, liveData, dense }) => {
   const [t] = useTranslation();
   const [viewMode, setViewMode] = useNodeViewMode();
   const [searchTerm, setSearchTerm] = useState("");
@@ -238,7 +239,7 @@ const NodeDisplay: React.FC<NodeDisplayProps> = ({ nodes, liveData }) => {
         <>
           {viewMode === "grid" ? (
             isThemeLoaded
-              ? <NodeGrid nodes={filteredNodes} liveData={liveData} />
+              ? <NodeGrid nodes={filteredNodes} liveData={liveData} dense={dense} />
               : <div className="py-4 w-full min-h-[200px]" />
           ) : (
             <Suspense
