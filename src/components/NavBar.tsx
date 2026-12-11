@@ -5,7 +5,8 @@ import LoginDialog from "./Login";
 import ThemeSwitcher from "./ThemeSwitcher";
 import DarkModeToggle from "./DarkModeToggle";
 import SpaLink from "./SpaLink";
-import { Calculator, Orbit } from "lucide-react";
+import { Calculator } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -23,7 +24,13 @@ const NavBar = () => {
         {/* Logo and Title */}
         <div className="min-w-0">
           <SpaLink href="/" className="flex min-w-0 items-center gap-2.5 hover:opacity-80 transition-opacity">
-            <Orbit className="size-7 shrink-0 text-primary" aria-hidden="true" />
+            <Image
+              src="/assets/alpak-alpaca.png"
+              alt=""
+              width={36}
+              height={36}
+              className="size-8 shrink-0 object-contain md:size-9"
+            />
             <span className="truncate text-base font-semibold tracking-tight md:text-xl">
               {publicInfo?.sitename || "Órbita"}
             </span>
